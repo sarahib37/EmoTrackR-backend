@@ -184,14 +184,7 @@ The trained model is loaded by the backend and exposed through an API, allowing 
 - Image size and upload limits should be enforced to improve resource management.
 - The model's generalisation performance depends on its training data and evaluation results.
 
-## 9. Related Documentation
-
-- [API Documentation](api-documentation.md)
-- [Dataset and Preprocessing](dataset-and-preprocessing.md)
-- [Model Training](model-training.md)
-- [Model Evaluation](model-evaluation.md)
-
-## 10. Related Repositories
+## 9. Related Repositories
 
 - [EmoTrackR Frontend](https://github.com/sarahib37/EmoTrackR)
 - [EmoTrackR Backend](https://github.com/sarahib37/EmoTrackR-backend)
