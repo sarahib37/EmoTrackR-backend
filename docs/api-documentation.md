@@ -225,16 +225,7 @@ The prediction endpoint can be tested using:
 
 ---
 
-## 11. Related Documentation
-
-- [System Architecture](architecture.md)
-- [Dataset and Preprocessing](dataset-and-preprocessing.md)
-- [Model Training](model-training.md)
-- [Model Evaluation](model-evaluation.md)
-
----
-
-## 12. Related Resources
+## 11. Related Resources
 
 - [Live EmoTrackR Application](https://emo-track-r.vercel.app/)
 - [Backend Repository](https://github.com/sarahib37/EmoTrackR-backend)
