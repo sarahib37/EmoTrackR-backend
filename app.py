@@ -7,20 +7,41 @@ import cv2
 app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes
 
+@app.route('/', methods=['GET'])
+def home():
+    return jsonify({
+        'status': 'online',
+        'message': 'Emotion Recognition API is running',
+        'model_loaded': model is not None
+    })
+
 # Load your TensorFlow model
 model = tf.keras.models.load_model('./emotion_classification_process.h5')
 
 @app.route('/predict', methods=['POST'])
 def predict():
+    if 'image' not in request.files:
+        return jsonify({'error': 'No image uploaded'}), 400
+
     file = request.files['image']
-    image = cv2.imdecode(np.frombuffer(file.read(), np.uint8), -1)  # Read image using cv2
-    resized_image = cv2.resize(image, (256, 256))  # Resize image to match model input shape
-    image_array = resized_image / 255.0  # Normalize image
 
-    prediction = model.predict(np.expand_dims(image_array, axis=0))
+    image = cv2.imdecode(
+        np.frombuffer(file.read(), np.uint8),
+        cv2.IMREAD_COLOR
+    )
+
+    if image is None:
+        return jsonify({'error': 'Invalid image file'}), 400
+
+    resized_image = cv2.resize(image, (256, 256))
+    image_array = resized_image.astype(np.float32) / 255.0
+
+    prediction = model.predict(
+        np.expand_dims(image_array, axis=0),
+        verbose=0
+    )
+
     predicted_class = np.argmax(prediction, axis=1)[0]
-
-    # Determine the emotion
     emotion = 'happy' if predicted_class == 0 else 'sad'
 
     return jsonify({'predicted_class': emotion})
